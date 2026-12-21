@@ -22,7 +22,7 @@
     .paycard small { color:var(--muted); }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
     .card { background:var(--panel); border:1px solid rgba(155,92,255,.22); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
-    .thumb { width:100%; height:155px; object-fit:cover; background:#1b1130; }
+    .thumb { width:100%; height:170px; object-fit:contain; background:#120a24; padding:4px; }
     .card-body { padding:12px; display:flex; flex-direction:column; gap:10px; flex:1; }
     .title { font-weight:800; font-size:16px; margin:0; }
     select { width:100%; padding:8px; border-radius:10px; background:#0e081a; color:var(--text); border:1px solid rgba(155,92,255,.35); }
@@ -70,7 +70,7 @@
 
     <section class="grid" id="catalog">
       <article class="card">
-        <img class="thumb" src="./IMG-20261221-WA0014.jpg" alt="Genshin Impact" onerror="this.style.background='#241247'" />
+        <img class="thumb" src="./IMG-20261221-WA0015.jpg" alt="Genshin Impact" onerror="this.style.background='#241247'" />
         <div class="card-body">
           <h3 class="title">Genshin Impact — شحن جينشين إمباكت</h3>
           <select id="pkg-0"><option>60 Crystals - 60 ج.م</option><option>300 Crystals - 290 ج.م</option><option>980 Crystals - 920 ج.م</option></select>
@@ -78,7 +78,7 @@
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="./IMG-20261221-WA0015.jpg" alt="Sky" onerror="this.style.background='#241247'" />
+        <img class="thumb" src="./IMG-20261221-WA0016.jpg" alt="Sky" onerror="this.style.background='#241247'" />
         <div class="card-body">
           <h3 class="title">Sky — شحن سكاي</h3>
           <select id="pkg-1"><option>Season Pass - 550 ج.م</option><option>100 Candles - 950 ج.م</option></select>
@@ -86,7 +86,7 @@
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="./IMG-20261221-WA0016.jpg" alt="Rank Boosting" onerror="this.style.background='#241247'" />
+        <img class="thumb" src="./IMG-20261221-WA0014.jpg" alt="Rank Boosting" onerror="this.style.background='#241247'" />
         <div class="card-body">
           <h3 class="title">رفع رانكات في موبايل ليجيند</h3>
           <select id="pkg-2"><option>Epic -> Legend - 350 ج.م</option><option>Legend -> Mythic - 550 ج.م</option></select>
@@ -110,7 +110,7 @@
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="./IMG-20261221-WA0019.jpg" alt="ROBLOX" onerror="this.style.background='#241247'" />
+        <img class="thumb" src="./IMG-20261221-WA0023.jpg" alt="ROBLOX" onerror="this.style.background='#241247'" />
         <div class="card-body">
           <h3 class="title">ROBLOX — شحن روبلوكس</h3>
           <select id="pkg-5"><option>400 Robux - 320 ج.م</option><option>800 Robux - 610 ج.م</option></select>
@@ -118,7 +118,7 @@
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="./IMG-20261221-WA0020.jpg" alt="MLBB Region" onerror="this.style.background='#241247'" />
+        <img class="thumb" src="./IMG-20261221-WA0019.jpg" alt="MLBB Region" onerror="this.style.background='#241247'" />
         <div class="card-body">
           <h3 class="title">شحن ريجن موبايل ليجيند</h3>
           <select id="pkg-6"><option>تغيير/شحن ريجن - 250 ج.م</option></select>
@@ -126,7 +126,7 @@
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="./IMG-20261221-WA0021.jpg" alt="Free Fire" onerror="this.style.background='#241247'" />
+        <img class="thumb" src="./IMG-20261221-WA0020.jpg" alt="Free Fire" onerror="this.style.background='#241247'" />
         <div class="card-body">
           <h3 class="title">Free Fire — شحن فري فاير</h3>
           <select id="pkg-7"><option>100 Diamonds - 65 ج.م</option><option>310 Diamonds - 190 ج.م</option><option>520 Diamonds - 310 ج.م</option></select>
@@ -134,7 +134,7 @@
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="./IMG-20261221-WA0023.jpg" alt="Mobile Legends" onerror="this.style.background='#241247'" />
+        <img class="thumb" src="./IMG-20261221-WA0021.jpg" alt="Mobile Legends" onerror="this.style.background='#241247'" />
         <div class="card-body">
           <h3 class="title">Mobile Legends — شحن موبايل ليجيند</h3>
           <select id="pkg-8"><option>86 Diamonds - 85 ج.م</option><option>172 Diamonds - 165 ج.م</option><option>257 Diamonds - 245 ج.م</option></select>
@@ -158,7 +158,30 @@
 
   <script>
     const WA_PHONE = "201032112957";
+    const STORE_KEY = "lumi_store_cards_v1";
     let cart = [];
+
+    function normalizeImg(val) {
+      const cleaned = String(val || "").trim().replace(/\/+$/, "");
+      if (!cleaned) return "";
+      if (cleaned.startsWith("./") || cleaned.startsWith("http")) return cleaned;
+      return "./" + cleaned.replace(/^\/+/, "");
+    }
+
+    function applySavedCards() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (!Array.isArray(saved)) return;
+        const cards = [...document.querySelectorAll("#catalog .card")];
+        saved.forEach((entry, i) => {
+          const c = cards[i];
+          if (!c || !entry) return;
+          if (entry.title && c.querySelector(".title")) c.querySelector(".title").textContent = entry.title;
+          if (entry.img && c.querySelector("img")) c.querySelector("img").src = normalizeImg(entry.img);
+        });
+      } catch (e) {}
+    }
+
     function addToCart(idx) {
       const card = document.querySelectorAll("#catalog .card")[idx];
       if (!card) return;
@@ -167,36 +190,45 @@
       cart.push(title + " (" + pkg + ")");
       document.getElementById("cartCount").textContent = String(cart.length);
     }
+
     document.getElementById("cartOrderBtn")?.addEventListener("click", () => {
       if (!cart.length) return alert("السلة فارغة");
       const msg = "طلب من Lumi store:\n" + cart.join("\n") + "\nالمحفظة: 01131089497\nInstaPay: https://ipn.eg/S/zahraa-miss-hermom/instapay/2pbXNG";
       window.open("https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(msg), "_blank");
     });
+
     function copyText(txt) {
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => alert("تم النسخ: " + txt)).catch(() => alert(txt));
       else alert(txt);
     }
+
     const modal = document.getElementById("editModal");
     document.getElementById("quickEditBtn")?.addEventListener("click", () => {
       const cards = [...document.querySelectorAll("#catalog .card")];
       document.getElementById("editList").innerHTML = cards.map((c, i) => {
         const t = c.querySelector(".title")?.textContent || "";
-        const img = c.querySelector("img")?.getAttribute("src") || "";
+        const img = (c.querySelector("img")?.getAttribute("src") || "").replace(/^\.\//, "");
         return `<div class="edit-item"><input data-t="${i}" value="${t.replace(/"/g,'&quot;')}" /><input data-i="${i}" value="${img.replace(/"/g,'&quot;')}" /><span>#${i+1}</span></div>`;
       }).join("");
       modal?.showModal?.();
     });
+
     document.getElementById("saveEditBtn")?.addEventListener("click", () => {
       const cards = [...document.querySelectorAll("#catalog .card")];
+      const payload = [];
       cards.forEach((c, i) => {
-        const nt = document.querySelector(`[data-t="${i}"]`)?.value;
-        const ni = document.querySelector(`[data-i="${i}"]`)?.value;
+        const nt = document.querySelector(`[data-t="${i}"]`)?.value?.trim() || "";
+        const ni = normalizeImg(document.querySelector(`[data-i="${i}"]`)?.value || "");
         if (nt && c.querySelector(".title")) c.querySelector(".title").textContent = nt;
         if (ni && c.querySelector("img")) c.querySelector("img").src = ni;
+        payload.push({ title: nt, img: ni });
       });
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(payload)); } catch (e) {}
       modal?.close?.();
     });
+
     document.getElementById("closeEditBtn")?.addEventListener("click", () => modal?.close?.());
+    applySavedCards();
   </script>
 </body>
 </html>
