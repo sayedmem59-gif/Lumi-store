@@ -1,27 +1,99 @@
-Build a responsive, RTL Arabic gaming top-up & boosting web app named "Lumi store" (GAMING TOP-UP & BOOSTING) with a dark neon-purple aesthetic.
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi store | متجر شحن الألعاب</title>
+  <style>
+    :root { --bg:#0b0714; --panel:#140d24; --panel2:#1d1333; --text:#f7f4ff; --muted:#b8aed1; --accent:#9b5cff; --accent2:#d946ef; --ok:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; background:radial-gradient(circle at top,#241247 0%,var(--bg) 55%); color:var(--text); min-height:100vh; }
+    a { color:inherit; text-decoration:none; }
+    .topbar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; background:rgba(11,7,20,.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(155,92,255,.25); }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+    .brand img { width:38px; height:38px; border-radius:10px; object-fit:cover; border:1px solid rgba(255,255,255,.2); }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .btn { border:0; border-radius:10px; padding:9px 13px; font-weight:700; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; gap:6px; background:var(--panel2); color:var(--text); border:1px solid rgba(155,92,255,.35); }
+    .btn.primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:0; }
+    .btn.wa { background:#16a34a; border:0; color:#fff; }
+    .container { max-width:1100px; margin:0 auto; padding:20px 16px 90px; }
+    .paybox { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; background:var(--panel); border:1px solid rgba(155,92,255,.25); border-radius:16px; padding:14px; margin-bottom:22px; }
+    .paycard { background:var(--panel2); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .paycard small { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+    .card { background:var(--panel); border:1px solid rgba(155,92,255,.22); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+    .thumb { width:100%; height:155px; object-fit:cover; background:#1b1130; }
+    .card-body { padding:12px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .title { font-weight:800; font-size:16px; margin:0; }
+    select { width:100%; padding:8px; border-radius:10px; background:#0e081a; color:var(--text); border:1px solid rgba(155,92,255,.35); }
+    .row { display:flex; gap:8px; margin-top:auto; }
+    .row .btn { flex:1; justify-content:center; }
+    .float-wa { position:fixed; bottom:18px; left:18px; z-index:30; background:#16a34a; color:#fff; padding:12px 16px; border-radius:999px; font-weight:800; box-shadow:0 10px 25px rgba(0,0,0,.4); }
+    footer { text-align:center; color:var(--muted); padding:24px 12px; border-top:1px solid rgba(255,255,255,.08); }
+    dialog { width:min(94vw,680px); background:var(--panel); color:var(--text); border:1px solid rgba(155,92,255,.4); border-radius:16px; padding:16px; }
+    dialog::backdrop { background:rgba(0,0,0,.7); }
+    .edit-item { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-bottom:8px; }
+    .edit-item input { padding:8px; border-radius:8px; background:#0d0818; color:#fff; border:1px solid rgba(255,255,255,.18); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img id="brandLogo" src="./IMG-20261221-WA0024.jpg" alt="Lumi store" onerror="this.style.display='none'" />
+      <span>Lumi store</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://whatsapp.com/channel/0029VbDeBAXJ93wVjO306p22" target="_blank" rel="noopener noreferrer">عروض وتحديثات Lumi store</a>
+      <button class="btn" id="quickEditBtn" type="button">تعديل سريع</button>
+      <button class="btn primary" id="cartOrderBtn" type="button">السلة (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
 
-Key requirements:
-1. Top bar: Brand logo (./IMG-20261221-WA0024.jpg) + "Lumi store", quick links/buttons for WhatsApp Channel (https://whatsapp.com/channel/0029VbDeBAXJ93wVjO306p22 — title: "عروض وتحديثات Lumi store"), Quick Edit modal (which must safely open and edit game categories/images without throwing runtime errors), and Cart counter badge.
-2. Payment & Contact section:
-   - Orders WhatsApp: display +201032112957, with all chat/order links using https://wa.me/201032112957?text=... (international format with country code 20, no leading zero, no + in the URL).
-   - Wallet / Payment number: 01131089497 (with copy button)
-   - Direct InstaPay link: https://ipn.eg/S/zahraa-miss-hermom/instapay/2pbXNG (with open button)
-   - Floating WhatsApp orders button using https://wa.me/201032112957.
-3. Games & services catalog section (always rendered cleanly with fallback SVG/placeholder if an image fails to load, never crashing the rest of the page):
-   - Pre-populate these exact 9 editable items in order with their relative root image paths:
-     1) Genshin Impact (شحن جينشين إمباكت) — image: ./IMG-20261221-WA0014.jpg
-     2) Sky (شحن سكاي) — image: ./IMG-20261221-WA0015.jpg
-     3) رفع رانكات في موبايل ليجيند (Mobile Legends Rank Boosting) — image: ./IMG-20261221-WA0016.jpg
-     4) Call of Duty Mobile (شحن كول أوف ديوتي موبايل) — image: ./IMG-20261221-WA0017.jpg
-     5) Blood Strike (شحن بلود سترايك) — image: ./IMG-20261221-WA0018.jpg
-     6) ROBLOX (شحن روبلوكس) — image: ./IMG-20261221-WA0019.jpg
-     7) شحن ريجن موبايل ليجيند (Mobile Legends Region Top-up) — image: ./IMG-20261221-WA0020.jpg
-     8) Free Fire (شحن فري فاير) — image: ./IMG-20261221-WA0021.jpg
-     9) Mobile Legends (شحن موبايل ليجيند) — image: ./IMG-20261221-WA0023.jpg
-   - Add an onError fallback on every <img> so missing files never hide the cards or crash the app.
-   - Each card shows game/service image, title, editable sample packages/tiers selector, add-to-cart action, and direct order via WhatsApp (https://wa.me/201032112957?text=...) prefilled with selected items, total price, and payment details.
-4. Quick Edit modal:
-   - Allows adding/editing/deleting items, titles, package prices, and image filenames (e.g. IMG-20261221-WA0014.jpg) saved to localStorage, plus "Reset defaults" and "Copy JSON/config" buttons.
-5. Footer: "© 2026 Lumi store — جميع الحقوق محفوظة".
+  <main class="container">
+    <section class="paybox">
+      <div class="paycard">
+        <small>واتساب الطلبات</small>
+        <strong>+201032112957</strong>
+        <a class="btn wa" href="https://wa.me/201032112957" target="_blank" rel="noopener noreferrer">تواصل واتساب</a>
+      </div>
+      <div class="paycard">
+        <small>رقم المحفظة</small>
+        <strong>01131089497</strong>
+        <button class="btn" type="button" onclick="copyText('01131089497')">نسخ الرقم</button>
+      </div>
+      <div class="paycard">
+        <small>إنستاباي InstaPay</small>
+        <strong>دفع مباشر</strong>
+        <a class="btn primary" href="https://ipn.eg/S/zahraa-miss-hermom/instapay/2pbXNG" target="_blank" rel="noopener noreferrer">فتح إنستاباي</a>
+      </div>
+    </section>
 
-Use clean modular React/TypeScript components, zero external broken assets, and defensive null checks around localStorage and DOM rendering.
+    <section class="grid" id="catalog"></section>
+  </main>
+
+  <a class="float-wa" href="https://wa.me/201032112957" target="_blank" rel="noopener noreferrer">طلب واتساب</a>
+  <footer>© 2026 Lumi store — جميع الحقوق محفوظة</footer>
+
+  <dialog id="editModal">
+    <h3 style="margin-top:0">تعديل سريع للألعاب والصور</h3>
+    <div id="editList"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+      <button class="btn primary" id="saveEditBtn" type="button">حفظ</button>
+      <button class="btn" id="resetEditBtn" type="button">استعادة الافتراضي</button>
+      <button class="btn" id="closeEditBtn" type="button">إغلاق</button>
+    </div>
+  </dialog>
+
+  <script>
+    const WA_PHONE = "201032112957";
+    const STORAGE_KEY = "lumi_store_items_v1";
+    const DEFAULT_ITEMS = [
+      { id:1, name:"Genshin Impact — شحن جينشين إمباكت", img:"./IMG-20261221-WA0014.jpg", packages:["60 Crystals - 60 ج.م","300 Crystals - 290 ج.م","980 Crystals - 920 ج.م"] },
+      { id:2, name:"Sky — شحن سكاي", img:"./IMG-20261221-WA0015.jpg", packages:["Season Pass - 550 ج.م","100 Candles - 950 ج.م"] },
+      { id:3, name:"رفع رانكات في موبايل ليجيند", img:"./IMG-20261221-WA0016.jpg", packages:["Epic -> Legend - 350 ج.م","Legend -> Mythic - 550 ج.م"] },
+      { id:4, name:"Call of Duty Mobile — شحن كول أوف ديوتي", img:"./IMG-20261221-WA0017.jpg", packages:["80 CP - 70 ج.م","420 CP - 310 ج.م","880 CP - 610 ج.م"] },
+      { id:5, name:"Blood Strike — شحن بلود سترايك", img:"./IMG-20261221-WA0018.jpg", packages:["100 Golds - 65 ج.م","530 Golds - 300 ج.م"] },
+      { id:6, name:"ROBLOX — شحن روبلوكس", img:"./IMG-20261221-WA0019.jpg", packages:["400 Robux - 320 ج.م","800 Robux - 610 ج.م"] },
+      { id:7, name:"شحن ريجن موبايل ليجيند", img:"./IMG-20261221-WA0020.jpg", packages:["تغيير/شحن ريجن - 250 ج.م"] },
+      { id:8, name:"Free Fire — شحن فري فاير", img:"./IMG-20261221-WA0021.jpg", packages:["100 Diamonds - 65 ج.م","310 Diamonds - 190 ج.م","520 Diamonds - 310 ج.م"] },
+      { id:9, name:"Mobile Legends — شحن موبايل ليجيند
