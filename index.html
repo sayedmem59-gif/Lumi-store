@@ -1,130 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi store | متجر شحن الألعاب</title>
+  <style>
+    :root { --bg:#0b0714; --panel:#140d24; --panel2:#1d1333; --text:#f7f4ff; --muted:#b8aed1; --accent:#9b5cff; --accent2:#d946ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif; background:radial-gradient(circle at top,#241247 0%,var(--bg) 55%); color:var(--text); min-height:100vh; }
+    a { color:inherit; text-decoration:none; }
+    .topbar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 16px; background:rgba(11,7,20,.88); backdrop-filter:blur(10px); border-bottom:1px solid rgba(155,92,255,.25); }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+    .brand img { width:38px; height:38px; border-radius:10px; object-fit:cover; border:1px solid rgba(255,255,255,.2); }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .btn { border:0; border-radius:10px; padding:9px 13px; font-weight:700; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; gap:6px; background:var(--panel2); color:var(--text); border:1px solid rgba(155,92,255,.35); }
+    .btn.primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:0; }
+    .btn.wa { background:#16a34a; border:0; color:#fff; }
+    .container { max-width:1100px; margin:0 auto; padding:20px 16px 90px; }
+    .paybox { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; background:var(--panel); border:1px solid rgba(155,92,255,.25); border-radius:16px; padding:14px; margin-bottom:22px; }
+    .paycard { background:var(--panel2); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .paycard small { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+    .card { background:var(--panel); border:1px solid rgba(155,92,255,.22); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+    .thumb { width:100%; height:155px; object-fit:cover; background:#1b1130; }
+    .card-body { padding:12px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .title { font-weight:800; font-size:16px; margin:0; }
+    select { width:100%; padding:8px; border-radius:10px; background:#0e081a; color:var(--text); border:1px solid rgba(155,92,255,.35); }
+    .row { display:flex; gap:8px; margin-top:auto; }
+    .row .btn { flex:1; justify-content:center; }
+    .float-wa { position:fixed; bottom:18px; left:18px; z-index:30; background:#16a34a; color:#fff; padding:12px 16px; border-radius:999px; font-weight:800; box-shadow:0 10px 25px rgba(0,0,0,.4); }
+    footer { text-align:center; color:var(--muted); padding:24px 12px; border-top:1px solid rgba(255,255,255,.08); }
+    dialog { width:min(94vw,680px); background:var(--panel); color:var(--text); border:1px solid rgba(155,92,255,.4); border-radius:16px; padding:16px; }
+    dialog::backdrop { background:rgba(0,0,0,.7); }
+    .edit-item { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-bottom:8px; }
+    .edit-item input { padding:8px; border-radius:8px; background:#0d0818; color:#fff; border:1px solid rgba(255,255,255,.18); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./IMG-20261221-WA0024.jpg" alt="Lumi store" onerror="this.style.display='none'" />
+      <span>Lumi store</span>
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://whatsapp.com/channel/0029VbDeBAXJ93wVjO306p22" target="_blank" rel="noopener noreferrer">عروض وتحديثات Lumi store</a>
+      <button class="btn" id="quickEditBtn" type="button">تعديل سريع</button>
+      <button class="btn primary" id="cartOrderBtn" type="button">السلة (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="paybox">
+      <div class="paycard">
+        <small>واتساب الطلبات</small>
+        <strong>+201032112957</strong>
+        <a class="btn wa" href="https://wa.me/201032112957" target="_blank" rel="noopener noreferrer">تواصل واتساب</a>
+      </div>
+      <div class="paycard">
+        <small>رقم المحفظة</small>
+        <strong>01131089497</strong>
+        <button class="btn" type="button" onclick="copyText('01131089497')">نسخ الرقم</button>
+      </div>
+      <div class="paycard">
+        <small>إنستاباي InstaPay</small>
+        <strong>دفع مباشر</strong>
+        <a class="btn primary" href="https://ipn.eg/S/zahraa-miss-hermom/instapay/2pbXNG" target="_blank" rel="noopener noreferrer">فتح إنستاباي</a>
+      </div>
+    </section>
+
+    <section class="grid" id="catalog">
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0014.jpg" alt="Genshin Impact" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">Genshin Impact — شحن جينشين إمباكت</h3>
+          <select id="pkg-0"><option>60 Crystals - 60 ج.م</option><option>300 Crystals - 290 ج.م</option><option>980 Crystals - 920 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(0)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=Genshin%20Impact%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0015.jpg" alt="Sky" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">Sky — شحن سكاي</h3>
+          <select id="pkg-1"><option>Season Pass - 550 ج.م</option><option>100 Candles - 950 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(1)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=Sky%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0016.jpg" alt="Rank Boosting" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">رفع رانكات في موبايل ليجيند</h3>
+          <select id="pkg-2"><option>Epic -> Legend - 350 ج.م</option><option>Legend -> Mythic - 550 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(2)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=MLBB%20Rank%20Boosting%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0017.jpg" alt="Call of Duty Mobile" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">Call of Duty Mobile — شحن كول أوف ديوتي</h3>
+          <select id="pkg-3"><option>80 CP - 70 ج.م</option><option>420 CP - 310 ج.م</option><option>880 CP - 610 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(3)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=CoD%20Mobile%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0018.jpg" alt="Blood Strike" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">Blood Strike — شحن بلود سترايك</h3>
+          <select id="pkg-4"><option>100 Golds - 65 ج.م</option><option>530 Golds - 300 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(4)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=Blood%20Strike%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0019.jpg" alt="ROBLOX" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">ROBLOX — شحن روبلوكس</h3>
+          <select id="pkg-5"><option>400 Robux - 320 ج.م</option><option>800 Robux - 610 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(5)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=ROBLOX%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0020.jpg" alt="MLBB Region" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">شحن ريجن موبايل ليجيند</h3>
+          <select id="pkg-6"><option>تغيير/شحن ريجن - 250 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(6)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=MLBB%20Region%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0021.jpg" alt="Free Fire" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">Free Fire — شحن فري فاير</h3>
+          <select id="pkg-7"><option>100 Diamonds - 65 ج.م</option><option>310 Diamonds - 190 ج.م</option><option>520 Diamonds - 310 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(7)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=Free%20Fire%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="./IMG-20261221-WA0023.jpg" alt="Mobile Legends" onerror="this.style.background='#241247'" />
+        <div class="card-body">
+          <h3 class="title">Mobile Legends — شحن موبايل ليجيند</h3>
+          <select id="pkg-8"><option>86 Diamonds - 85 ج.م</option><option>172 Diamonds - 165 ج.م</option><option>257 Diamonds - 245 ج.م</option></select>
+          <div class="row"><button class="btn" type="button" onclick="addToCart(8)">أضف للسلة</button><a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201032112957?text=Mobile%20Legends%20-%20Lumi%20store">اطلب</a></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <a class="float-wa" href="https://wa.me/201032112957" target="_blank" rel="noopener noreferrer">طلب واتساب</a>
+  <footer>© 2026 Lumi store — جميع الحقوق محفوظة</footer>
+
+  <dialog id="editModal">
+    <h3 style="margin-top:0">تعديل سريع</h3>
+    <div id="editList"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn primary" id="saveEditBtn" type="button">حفظ</button>
+      <button class="btn" id="closeEditBtn" type="button">إغلاق</button>
+    </div>
+  </dialog>
+
   <script>
     const WA_PHONE = "201032112957";
-    const STORAGE_KEY = "lumi_store_items_v1";
-    const DEFAULT_ITEMS = [
-      { id:1, name:"Genshin Impact — شحن جينشين إمباكت", img:"./IMG-20261221-WA0014.jpg", packages:["60 Crystals - 60 ج.م","300 Crystals - 290 ج.م","980 Crystals - 920 ج.م"] },
-      { id:2, name:"Sky — شحن سكاي", img:"./IMG-20261221-WA0015.jpg", packages:["Season Pass - 550 ج.م","100 Candles - 950 ج.م"] },
-      { id:3, name:"رفع رانكات في موبايل ليجيند", img:"./IMG-20261221-WA0016.jpg", packages:["Epic -> Legend - 350 ج.م","Legend -> Mythic - 550 ج.م"] },
-      { id:4, name:"Call of Duty Mobile — شحن كول أوف ديوتي", img:"./IMG-20261221-WA0017.jpg", packages:["80 CP - 70 ج.م","420 CP - 310 ج.م","880 CP - 610 ج.م"] },
-      { id:5, name:"Blood Strike — شحن بلود سترايك", img:"./IMG-20261221-WA0018.jpg", packages:["100 Golds - 65 ج.م","530 Golds - 300 ج.م"] },
-      { id:6, name:"ROBLOX — شحن روبلوكس", img:"./IMG-20261221-WA0019.jpg", packages:["400 Robux - 320 ج.م","800 Robux - 610 ج.م"] },
-      { id:7, name:"شحن ريجن موبايل ليجيند", img:"./IMG-20261221-WA0020.jpg", packages:["تغيير/شحن ريجن - 250 ج.م"] },
-      { id:8, name:"Free Fire — شحن فري فاير", img:"./IMG-20261221-WA0021.jpg", packages:["100 Diamonds - 65 ج.م","310 Diamonds - 190 ج.م","520 Diamonds - 310 ج.م"] },
-      { id:9, name:"Mobile Legends — شحن موبايل ليجيند", img:"./IMG-20261221-WA0023.jpg", packages:["86 Diamonds - 85 ج.م","172 Diamonds - 165 ج.م","257 Diamonds - 245 ج.م"] }
-    ];
-
-    function cloneDefaults() {
-      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
-    }
-
-    function loadItems() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        return Array.isArray(parsed) && parsed.length ? parsed : cloneDefaults();
-      } catch (e) {
-        return cloneDefaults();
-      }
-    }
-
-    let items = loadItems();
     let cart = [];
-
-    const fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><rect width="100%" height="100%" fill="#1b1130"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#b8aed1" font-family="sans-serif" font-size="20">Lumi store</text></svg>');
-
-    function esc(str) {
-      return String(str || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    }
-
-    function buildWaLink(name, pkg) {
-      const text = "طلب جديد من Lumi store\nاللعبة/الخدمة: " + name + "\nالباقة: " + pkg + "\nالمحفظة: 01131089497\nInstaPay: https://ipn.eg/S/zahraa-miss-hermom/instapay/2pbXNG";
-      return "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(text);
-    }
-
-    function renderCatalog() {
-      const el = document.getElementById("catalog");
-      if (!el) return;
-      el.innerHTML = items.map((item, idx) => {
-        const pkgs = Array.isArray(item.packages) && item.packages.length ? item.packages : ["باقة قياسية"];
-        const imgSrc = esc(item.img || fallbackSvg);
-        return `
-          <article class="card">
-            <img class="thumb" src="${imgSrc}" alt="${esc(item.name)}" onerror="this.onerror=null;this.src='${fallbackSvg}'" />
-            <div class="card-body">
-              <h3 class="title">${esc(item.name)}</h3>
-              <select id="pkg-${idx}">
-                ${pkgs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}
-              </select>
-              <div class="row">
-                <button class="btn" type="button" onclick="addToCart(${idx})">أضف للسلة</button>
-                <a class="btn wa" target="_blank" rel="noopener noreferrer" href="${buildWaLink(item.name, pkgs[0])}" id="wa-${idx}">اطلب</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      items.forEach((item, idx) => {
-        const sel = document.getElementById("pkg-" + idx);
-        const wa = document.getElementById("wa-" + idx);
-        if (sel && wa) {
-          sel.addEventListener("change", () => {
-            wa.href = buildWaLink(item.name, sel.value);
-          });
-        }
-      });
-    }
-
     function addToCart(idx) {
-      const item = items[idx];
-      if (!item) return;
-      const pkg = document.getElementById("pkg-" + idx)?.value || "";
-      cart.push(item.name + " (" + pkg + ")");
-      const badge = document.getElementById("cartCount");
-      if (badge) badge.textContent = String(cart.length);
+      const card = document.querySelectorAll("#catalog .card")[idx];
+      if (!card) return;
+      const title = card.querySelector(".title")?.textContent || "";
+      const pkg = card.querySelector("select")?.value || "";
+      cart.push(title + " (" + pkg + ")");
+      document.getElementById("cartCount").textContent = String(cart.length);
     }
-
+    document.getElementById("cartOrderBtn")?.addEventListener("click", () => {
+      if (!cart.length) return alert("السلة فارغة");
+      const msg = "طلب من Lumi store:\n" + cart.join("\n") + "\nالمحفظة: 01131089497\nInstaPay: https://ipn.eg/S/zahraa-miss-hermom/instapay/2pbXNG";
+      window.open("https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(msg), "_blank");
+    });
     function copyText(txt) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => alert("تم النسخ: " + txt)).catch(() => alert(txt));
-      } else {
-        alert(txt);
-      }
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => alert("تم النسخ: " + txt)).catch(() => alert(txt));
+      else alert(txt);
     }
-
     const modal = document.getElementById("editModal");
     document.getElementById("quickEditBtn")?.addEventListener("click", () => {
-      const list = document.getElementById("editList");
-      if (!list || !modal) return;
-      list.innerHTML = items.map((it, i) => `
-        <div class="edit-item">
-          <input data-name="${i}" value="${esc(it.name)}" />
-          <input data-img="${i}" value="${esc(it.img || "")}" />
-          <span style="align-self:center;font-size:12px">#${i+1}</span>
-        </div>
-      `).join("");
-      if (typeof modal.showModal === "function") modal.showModal();
+      const cards = [...document.querySelectorAll("#catalog .card")];
+      document.getElementById("editList").innerHTML = cards.map((c, i) => {
+        const t = c.querySelector(".title")?.textContent || "";
+        const img = c.querySelector("img")?.getAttribute("src") || "";
+        return `<div class="edit-item"><input data-t="${i}" value="${t.replace(/"/g,'&quot;')}" /><input data-i="${i}" value="${img.replace(/"/g,'&quot;')}" /><span>#${i+1}</span></div>`;
+      }).join("");
+      modal?.showModal?.();
     });
-
     document.getElementById("saveEditBtn")?.addEventListener("click", () => {
-      items = items.map((it, i) => ({
-        ...it,
-        name: document.querySelector('[data-name="' + i + '"]')?.value.trim() || it.name,
-        img: document.querySelector('[data-img="' + i + '"]')?.value.trim() || it.img
-      }));
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
-      modal?.close();
-      renderCatalog();
+      const cards = [...document.querySelectorAll("#catalog .card")];
+      cards.forEach((c, i) => {
+        const nt = document.querySelector(`[data-t="${i}"]`)?.value;
+        const ni = document.querySelector(`[data-i="${i}"]`)?.value;
+        if (nt && c.querySelector(".title")) c.querySelector(".title").textContent = nt;
+        if (ni && c.querySelector("img")) c.querySelector("img").src = ni;
+      });
+      modal?.close?.();
     });
-
-    document.getElementById("resetEditBtn")?.addEventListener("click", () => {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      items = cloneDefaults();
-      modal?.close();
-      renderCatalog();
-    });
-
-    document.getElementById("closeEditBtn")?.addEventListener("click", () => modal?.close());
-
-    renderCatalog();
+    document.getElementById("closeEditBtn")?.addEventListener("click", () => modal?.close?.());
   </script>
+</body>
+</html>
